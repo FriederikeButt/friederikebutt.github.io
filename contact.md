@@ -12,7 +12,7 @@ layout: default
 
 ## Email
 
-friederike_butt@fas.harvard.edu
+[Send me an email](mailto:friederike_butt@fas.harvard.edu)
 
 ## Address
 
