@@ -1,0 +1,432 @@
+---
+---
+
+// =====================================================================
+// Colours and fonts. All text colours meet WCAG AA contrast (4.5:1).
+// =====================================================================
+
+// Top bar: the Cayman gradient, slightly darkened for white text.
+$bar-start: #155799;
+$bar-end: #0f7a45;
+
+$navy: #1e2a3a;      // headings
+$text: #1a1a1a;      // body text
+$muted: #5a6577;     // secondary text
+$accent: #155799;    // links
+$border: #e2e6ed;
+$offwhite: #f8f9fb;
+$max-width: 860px;
+
+// The font of the Cayman theme
+$font: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+// =====================================================================
+// Basics
+// =====================================================================
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-padding-top: 4.5rem; // jump targets are not hidden under the top bar
+}
+body {
+  margin: 0;
+  font-family: $font;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: $text;
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+img {
+  max-width: 100%;
+  height: auto;
+}
+a {
+  color: $accent;
+  text-underline-offset: 2px;
+}
+h1, h2, h3, h4 {
+  color: $navy;
+  line-height: 1.3;
+}
+h2 {
+  font-size: 1.4rem;
+  margin: 2.5rem 0 1rem;
+}
+h3 {
+  font-size: 1.1rem;
+  margin: 1.5rem 0 0.5rem;
+}
+p {
+  margin: 0 0 1rem;
+}
+code {
+  font-size: 0.9em;
+  background: $offwhite;
+  border: 1px solid $border;
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+}
+
+// Clearly visible keyboard focus
+a:focus-visible,
+summary:focus-visible {
+  outline: 3px solid $accent;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+// "Skip to the content" link: hidden until reached with the Tab key
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 200;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  background: #fff;
+  color: $navy;
+  font-weight: 600;
+  &:focus {
+    top: 0.5rem;
+  }
+}
+
+// Hidden on screen, but read aloud by screen readers
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+// =====================================================================
+// Top bar
+// =====================================================================
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-image: linear-gradient(120deg, $bar-start, $bar-end);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  a:focus-visible {
+    outline-color: #fff;
+  }
+}
+.nav-inner {
+  max-width: $max-width;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-name {
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.05rem;
+  padding: 0.9rem 0;
+  text-decoration: none;
+}
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  a {
+    display: block;
+    padding: 0.9rem 1rem;
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    &:hover {
+      background: rgba(0, 0, 0, 0.15);
+    }
+    // Current page: white line underneath
+    &[aria-current="page"] {
+      box-shadow: inset 0 -3px 0 #fff;
+    }
+  }
+}
+
+// =====================================================================
+// Hero (home page)
+// =====================================================================
+.hero {
+  background: $offwhite;
+  border-bottom: 1px solid $border;
+  padding: 3.5rem 1.5rem;
+}
+.hero-inner {
+  max-width: calc(#{$max-width} - 3rem); // lines up with the top bar and the text below
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 2.25rem;
+}
+.hero-photo {
+  width: 260px;
+  height: 260px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #fff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+.hero h1 {
+  font-size: 2rem;
+  margin: 0 0 0.3rem;
+}
+.title-line {
+  color: $muted;
+  margin-bottom: 0.9rem;
+}
+.bio {
+  font-size: 1.02rem;
+  line-height: 1.7;
+}
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.85rem;
+    border: 1px solid $border;
+    border-radius: 6px;
+    background: #fff;
+    color: $navy;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    &:hover {
+      border-color: $bar-end;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+  }
+}
+.icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+// =====================================================================
+// Page title (all other pages)
+// =====================================================================
+.page-title {
+  background: $offwhite;
+  border-bottom: 1px solid $border;
+  padding: 2.5rem 1.5rem;
+}
+.page-title-inner {
+  max-width: calc(#{$max-width} - 3rem); // lines up with the top bar and the text below
+  margin: 0 auto;
+  h1 {
+    font-size: 2rem;
+    margin: 0;
+  }
+  p {
+    color: $muted;
+    margin: 0.4rem 0 0;
+  }
+}
+
+// =====================================================================
+// Page content
+// =====================================================================
+.container {
+  max-width: $max-width;
+  margin: 0 auto;
+  padding: 0.5rem 1.5rem 3rem;
+  // "# Heading" inside a page looks like a section heading
+  // (the page title above is already the main heading)
+  h1 {
+    font-size: 1.4rem;
+    margin: 2.5rem 0 1rem;
+  }
+}
+.section-note {
+  color: $muted;
+}
+
+// Timeline on the home page
+.timeline {
+  margin: 0;
+  // same space below the title band as a page that starts with a heading (e.g. Teaching)
+  .container > &:first-child {
+    margin-top: 2.5rem;
+  }
+  dt {
+    font-weight: 700;
+    color: $navy;
+  }
+  dd {
+    margin: 0 0 1.1rem;
+  }
+}
+
+// Expandable text ("More about ...", "Abstract")
+details > summary {
+  cursor: pointer;
+  color: $accent;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+details[open] > summary {
+  margin-bottom: 0.75rem;
+}
+
+// =====================================================================
+// Cards (research page)
+// =====================================================================
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.25rem;
+  align-items: start;
+  margin-bottom: 2rem;
+}
+.card {
+  padding: 1.25rem 1.5rem 1.5rem;
+  border: 1px solid $border;
+  border-radius: 10px;
+  background: #fff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  &:hover {
+    border-color: $accent;
+    box-shadow: 0 4px 12px rgba(21, 87, 153, 0.08);
+  }
+  h3 {
+    margin-top: 0;
+  }
+}
+.card-summary {
+  color: $muted;
+  font-size: 0.95rem;
+}
+
+// Figures and placeholder boxes
+.figure {
+  margin: 0 0 1rem;
+  img {
+    border-radius: 6px;
+  }
+  figcaption {
+    font-size: 0.85rem;
+    color: $muted;
+  }
+}
+.figure-placeholder {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 9rem;
+  margin: 0 0 1rem;
+  padding: 1rem;
+  border: 2px dashed #9aa5b1;
+  border-radius: 8px;
+  background: $offwhite;
+  color: $muted;
+  font-size: 0.85rem;
+  p {
+    margin: 0;
+  }
+}
+.figure-placeholder-label {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.4rem !important;
+}
+
+// =====================================================================
+// Publications
+// =====================================================================
+.publication {
+  padding: 1.25rem 0;
+  border-top: 1px solid $border;
+  h3 {
+    margin: 0 0 0.35rem;
+    font-size: 1.02rem;
+  }
+  p {
+    margin: 0 0 0.45rem;
+    font-size: 0.95rem;
+  }
+}
+.pub-authors {
+  color: $muted;
+}
+
+// =====================================================================
+// Footer
+// =====================================================================
+.site-footer {
+  border-top: 1px solid $border;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: $muted;
+  p {
+    margin: 0;
+  }
+}
+
+// =====================================================================
+// Small screens and reduced motion
+// =====================================================================
+@media (max-width: 640px) {
+  .nav-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .nav-name {
+    padding-bottom: 0.2rem;
+  }
+  .site-nav nav {
+    width: 100%; // lets the menu wrap onto a second line
+  }
+  .nav-links a {
+    padding: 0.5rem 0.8rem 0.5rem 0;
+    margin-right: 0.4rem;
+  }
+  .hero {
+    padding: 2rem 1.5rem;
+  }
+  .hero-inner {
+    flex-direction: column;
+    gap: 1.5rem;
+    text-align: center;
+  }
+  .hero-photo {
+    width: 220px;
+    height: 220px;
+  }
+  .bio {
+    text-align: left; // long centred text is hard to read
+  }
+  .hero-links {
+    justify-content: center;
+  }
+  .hero h1,
+  .page-title-inner h1 {
+    font-size: 1.6rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

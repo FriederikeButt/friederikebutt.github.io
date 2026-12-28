@@ -1,0 +1,438 @@
+# Publications, newest first. Fields:
+#   type      preprint | article | thesis  (decides the section on the page)
+#   title, authors, journal, volume, pages, year
+#   doi       only the DOI itself, e.g. 10.1103/PRXQuantum.5.020345 (leave out if none)
+#   arxiv     only the arXiv number, e.g. 2306.17686 (leave out if none)
+#   in_short  one or two plain-language sentences, always visible
+#   abstract  the original abstract, shown when "Abstract" is opened
+
+# ---------------- Preprints ----------------
+
+- type: preprint
+  title: Parallel embedding for efficient magic in high-rate qLDPC codes
+  authors: F. Butt, K. Sahay, G. Baranes, R. Mehta, M. D. Lukin
+  year: 2026
+  arxiv: "2612.17243"
+  in_short: >-
+    Some error-correcting codes can store many logical qubits in one block, which saves
+    resources, but it is hard to apply addressable logical operations reliably. 
+    We show how to implement these gates efficiently by preparing a small code in a special
+    "magic" state and embedding it into the large code block, needing up to 8 times
+    fewer resources and making up to 40 times fewer errors than existing methods.
+  abstract: >-
+    High-rate quantum low-density parity-check (qLDPC) codes have the potential to
+    significantly reduce the overhead required to protect quantum information by
+    storing many logical qubits within a single block of physical qubits. However,
+    performing universal operations on selected logical qubits in these qLDPC codes
+    without losing their encoding advantage is challenging. We introduce a new
+    framework for efficient addressable non-Clifford magic operations on high-rate
+    codes. Our approach is based on embedding small codes into larger qLDPC code
+    blocks. By first reliably preparing small codes in specific resource states using
+    magic-state cultivation, we can, under certain conditions, assign the qubits of
+    the cultivated small codes to positions in a larger host code, enabling
+    postselected code switching while preserving logical information. Selected
+    logical gates on an identical data qLDPC code can then be implemented by
+    transversal entanglement of the host code followed by its measurement. We use our
+    approach to design high-fidelity addressable T, √T, CS and CCZ gates on a range
+    of code families including bicycle, tricycle, and ultra-high-rate codes,
+    demonstrating savings of up to a factor of 8 in spacetime volume and up to a
+    factor of 40 in logical error rate compared to state-of-the-art protocols.
+    Further, these components can be integrated into arithmetic and
+    quantum-simulation circuits, resulting in significant reductions in algorithmic
+    spacetime overhead and accumulated logical error. Our results establish a new
+    route towards spacetime efficient fault-tolerant quantum computation with
+    high-rate qLDPC codes.
+
+- type: preprint
+  title: Modular fault-tolerant quantum computing on a non-CSS code
+  authors: R. Freund, F. Butt, C. Benito, I. Pogorelov, M. Meyer, A. Steiner, A. Bermudez, M. Müller, T. Monz
+  year: 2026
+  arxiv: "2609.22572"
+  in_short: >-
+    On a trapped-ion quantum computer, we demonstrate for the first time every
+    operation needed for universal, error-protected quantum computing with the
+    five-qubit code, the smallest code that can correct any error on a single qubit.
+    This includes moving logical information between separate modules by teleportation.
+  abstract: >-
+    Modularization promises to break down the design and implementation complexity
+    of large scale quantum processors into smaller manageable subtasks. In this
+    approach, quantum channels, realized for instance through physical rerouting of
+    qubits or quantum teleportation, connect multiple modules. Each of those modules
+    hosts a subset of qubits, e.g. multiple logical qubits, and provides quantum
+    operations on them. In this work, we implement for the first time all logical
+    operations required for modular fault-tolerant universal quantum computing with
+    a non-Calderbank-Shor-Steane (CSS) code, the perfect [[5, 1, 3]] code, on a
+    trapped-ion quantum computer. This code is the smallest quantum error-correcting
+    (QEC) code capable of correcting any single-qubit error, making it a compact
+    alternative to larger CSS codes. We demonstrate logical state teleportation and a
+    full suite of fault-tolerant operations required for universal logical control,
+    including logical state preparation, QEC with real-time feedback, logical
+    measurements, magic-state preparation, logical entangling operations, and
+    magic-state injection. Moreover, we characterize the logical spectator error
+    picked up by idling logical qubits during quantum operations on distinct qubit
+    registers and demonstrate a logical Pauli quantum process tomography that
+    minimizes required sampling resources for logical tomography.
+
+- type: preprint
+  title: Complementary 3D color codes for transversal quantum logic
+  authors: F. Butt, L. Colmenarez, E. Weilandt, T. Peham, R. Wille, M. Müller
+  year: 2026
+  arxiv: "2607.05107"
+  in_short: >-
+    No single error-correcting code allows every necessary operation to be done in
+    the simplest, most robust way "transversally". We pair a 3D color code with a
+    transformed twin of itself: together, they make almost all operations transversal,
+    and one carefully designed extra gate completes the set.
+  abstract: >-
+    Transversal logical gates provide a direct route to fault-tolerant quantum
+    computation, but the Eastin-Knill theorem forbids a universal transversal gate set
+    within a single quantum error-correcting code. We propose a hybrid architecture
+    based on the tetrahedral three-dimensional color code and its Hadamard-transformed
+    counterpart, which we call the H-tetrahedral code. The two encodings support
+    complementary transversal non-Clifford operations. Combined with bitwise Hadamard
+    transformations that switch between the two encodings and a one-way transversal
+    logical CNOT from the tetrahedral code to the H-tetrahedral code, these operations
+    realize an almost-universal transversal logical gate set that enables both the
+    creation of entanglement and logical states with magic. We complete a universal
+    gate set through a pieceably fault-tolerant round-robin construction of a logical
+    controlled-Z gate between two H-tetrahedral codes. This logical entangling gate is
+    interleaved with reduced-overhead Steane-type syndrome extraction using logical
+    two-dimensional color-code auxiliary qubits. Our construction provides a new route
+    toward implementing classically hard-to-simulate quantum algorithms where magic
+    and most entangling operations are transversal while the resource overhead is
+    concentrated in a small number of non-transversal Clifford entangling operations.
+
+# ---------------- Journal articles ----------------
+
+- type: article
+  title: Decoding three-dimensional color codes with boundaries
+  authors: F. Butt, L. Esser, M. Müller
+  journal: Phys. Rev. A
+  volume: 113
+  pages: "042416"
+  year: 2026
+  doi: 10.1103/7cdb-px1d
+  arxiv: "2512.13436"
+  in_short: >-
+    A decoder is the algorithm that works out which errors occurred from the results
+    of the error checks. We develop a decoder for 3D color codes that tolerates almost
+    twice as much noise as previous ones, and we release qCodePlot3D, a tool for
+    visualizing these codes.
+  abstract: >-
+    Practical large-scale quantum computation requires both efficient error
+    correction and robust implementation of logical operations. Three-dimensional
+    (3D) color codes are a promising candidate for fault-tolerant quantum computation
+    due to their transversal non-Clifford gates, but efficient decoding remains
+    challenging. In this work, we extend previous decoders for two-dimensional color
+    codes, which are based on the restriction of the decoding problem to a subset of
+    the qubit lattice, to three dimensions. Including boundaries of 3D color codes, we
+    demonstrate that the 3D restriction decoder achieves optimal scaling of the
+    logical error rate and a threshold value of 1.55(6)% for code-capacity bit- and
+    phase-flip noise, which is almost a factor of two higher than previously reported
+    for this family of codes. We furthermore present qCodePlot3D, a Python package for
+    visualizing 2D and 3D color codes, error configurations, and decoding paths, which
+    supports the development and analysis of such decoders. These advancements
+    contribute to making 3D color codes a more practical option for exploring
+    fault-tolerant quantum computation.
+
+- type: article
+  title: Demonstration of measurement-free universal logical quantum computation
+  authors: F. Butt, I. Pogorelov, R. Freund, A. Steiner, M. Meyer, T. Monz, M. Müller
+  journal: Nat. Commun.
+  volume: 17
+  pages: "995"
+  year: 2026
+  doi: 10.1038/s41467-026-68533-x
+  arxiv: "2506.22600"
+  in_short: >-
+    Measuring qubits in the middle of a computation is slow and error-prone on many
+    devices. On a trapped-ion quantum processor, we show a complete set of
+    error-protected operations that needs no such measurements, and use it to run
+    Grover's search algorithm on three logical qubits.
+  abstract: >-
+    The ability to perform quantum error correction (QEC) and robust gate operations
+    on encoded qubits opens the door to demonstrations of quantum algorithms.
+    Contemporary QEC schemes typically require mid-circuit measurements with
+    feed-forward control, which are challenging for qubit control, often slow, and
+    susceptible to relatively high error rates. In this work, we propose and
+    experimentally demonstrate a universal toolbox of fault-tolerant logical
+    operations without mid-circuit measurements on a trapped-ion quantum processor.
+    We present modular logical state teleportation between two four-qubit
+    error-detecting codes without measurements during algorithm execution. Moreover,
+    we realize a fault-tolerant universal gate set on an eight-qubit error-detecting
+    code hosting three logical qubits, based on state injection, which can be executed
+    by coherent gate operations only. We apply this toolbox to experimentally realize
+    Grover's quantum search algorithm fault-tolerantly on three logical qubits encoded
+    in eight physical qubits, with the implementation displaying clear identification
+    of the desired solution states. Our work demonstrates the practical feasibility
+    and provides first steps into the largely unexplored direction of
+    measurement-free quantum computation.
+
+- type: article
+  title: Demonstration of high-fidelity entangled logical qubits using transmons
+  authors: A. Vezvaee, V. Tripathi, M. Morford-Oberst, F. Butt, V. Kasatkin, D. A. Lidar
+  journal: Nat. Commun.
+  volume: 17
+  pages: "3281"
+  year: 2026
+  doi: 10.1038/s41467-026-70011-3
+  arxiv: "2503.14472"
+  in_short: >-
+    We combine an error-detecting code with dynamical decoupling, i.e. pulse
+    sequences that echo out noise and use this on IBM superconducting quantum
+    computers to create entangled logical qubits with high fidelity.
+  abstract: >-
+    Quantum error correction (QEC) codes are necessary to fault-tolerantly operate
+    quantum computers. However, every such code is inherently limited by its
+    inability to detect logical errors. Here, we propose and implement a method that
+    leverages dynamical decoupling (DD) to drastically suppress logical errors. The
+    key to achieving this is to use the logical operators of the QEC code as DD
+    pulses, which we refer to as logical dynamical decoupling (LDD). The resulting
+    hybrid QEC-LDD strategy is in principle capable of handling arbitrary weight
+    errors. We test QEC-LDD using IBM transmon devices and the [[4,2,2]] code,
+    demonstrating performance that significantly exceeds the capabilities of using
+    either this code or DD in isolation. We present a method that allows for the
+    detection of logical errors affecting logically encoded Bell states, which, in
+    this case, arise primarily from crosstalk among physical qubits. Building on this,
+    we experimentally demonstrate high-fidelity entangled logical qubits.
+
+- type: article
+  title: Measurement-free quantum error correction optimized for biased noise
+  authors: K. Brechtelsbauer, F. Butt, D. F. Locher, S. Higuera Quintero, S. Weber, M. Müller, H. P. Büchler
+  journal: PRX Quantum
+  volume: 6
+  pages: "040349"
+  year: 2025
+  doi: 10.1103/wsnf-prwl
+  arxiv: "2505.15669"
+  in_short: >-
+    In neutral-atom quantum computers, most errors are of one particular type. We
+    design measurement-free error-correction circuits tailored to this "biased" noise,
+    which makes it much easier to reach the point where encoding the information
+    actually helps.
+  abstract: >-
+    In this paper, we derive optimized measurement-free protocols for quantum error
+    correction and the implementation of a universal gate set optimized for an error
+    model that is noise biased. The noise bias is adapted for neutral atom platforms,
+    where two- and multi-qubit gates are realized with Rydberg interactions and are
+    thus expected to be the dominating source of noise. Careful design of the gates
+    allows to further reduce the noise model to Pauli-Z errors. In addition, the
+    presented circuits are robust to arbitrary single-qubit gate errors, and we
+    demonstrate that the break-even point can be significantly improved compared to
+    fully fault-tolerant measurement-free schemes. The obtained logical qubits with
+    their suppressed error rates on logical gate operations can then be used as
+    building blocks in a first step of error correction in order to push the
+    effective error rates below the threshold of a fully fault-tolerant and scalable
+    quantum error correction scheme.
+
+- type: article
+  title: Measurement-free, scalable, and fault-tolerant universal quantum computing
+  authors: F. Butt, D. F. Locher, K. Brechtelsbauer, H. P. Büchler, M. Müller
+  journal: Sci. Adv.
+  volume: 11
+  pages: eadv2590
+  year: 2025
+  doi: 10.1126/sciadv.adv2590
+  arxiv: "2410.13568"
+  in_short: >-
+    We present a complete toolbox for error-protected universal quantum computing
+    that needs no measurements during the computation. It works by moving information
+    between 2D and 3D color codes, and by nesting codes inside each other to build
+    larger, more robust codes.
+  abstract: >-
+    Reliable execution of large-scale quantum algorithms requires robust underlying
+    operations and this challenge is addressed by quantum error correction (QEC).
+    Most modern QEC protocols rely on measurements and feed-forward operations, which
+    are experimentally demanding, and often slow and prone to high error rates.
+    Additionally, no single error-correcting code intrinsically supports the full set
+    of logical operations required for universal quantum computing, resulting in an
+    increased operational overhead. In this work, we present a complete toolbox for
+    fault-tolerant universal quantum computing without the need for measurements
+    during algorithm execution by combining the strategies of code switching and
+    concatenation. To this end, we develop new fault-tolerant, measurement-free
+    protocols to transfer encoded information between 2D and 3D color codes, which
+    offer complementary and in combination universal sets of robust logical gates. We
+    identify experimentally realistic regimes where these protocols surpass
+    state-of-the-art measurement-based approaches. Moreover, we extend the scheme to
+    higher-distance codes by concatenating the 2D color code with itself and by
+    integrating code switching for operations that lack a natively fault-tolerant
+    implementation. Our measurement-free approach thereby provides a practical and
+    scalable pathway for universal quantum computing on state-of-the-art quantum
+    processors.
+
+- type: article
+  title: Demonstration of two-dimensional connectivity for a scalable error-corrected ion-trap quantum processor architecture
+  authors: M. Valentini, M. W. van Mourik, F. Butt, J. Wahl, M. Dietl, M. Pfeifer, F. Anmasser, Y. Colombe, C. Rössler, P. Holz, R. Blatt, A. Bermudez, M. Müller, T. Monz, P. Schindler
+  journal: Phys. Rev. X
+  volume: 15
+  pages: "041023"
+  year: 2025
+  doi: 10.1103/b9s1-6r44
+  arxiv: "2406.02406"
+  in_short: >-
+    Larger ion-trap quantum computers need qubits in different strings of ions to
+    interact. We test an architecture built from a two-dimensional grid of ion
+    strings, the Quantum Spring Array, and show how error-correcting codes can be
+    mapped onto it.
+  abstract: >-
+    A major hurdle for building a large-scale quantum computer is increasing the
+    number of qubits while maintaining connectivity between them. In trapped-ion
+    devices, this connectivity can be achieved by moving subregisters consisting of a
+    few ions across the processor. Here, we focus on an architecture, which we refer
+    to as the Quantum Spring Array (QSA), that is based on a rectangular
+    two-dimensional lattice of linear strings of ions. Connectivity between adjacent
+    ion strings can be controlled by adjusting their separation. This requires
+    control of trapping potentials along two directions, one along the axis of the
+    ion string and one radial to it. In this work, we investigate key elements of the
+    QSA architecture along both directions: We show that the coupling rate between
+    neighboring lattice sites increases with the number of ions per site and the
+    motion of the coupled system can be resilient to electrical noise, both being key
+    requisites for fast and high-fidelity quantum gate operations. The coherence of
+    the coupling is assessed and an entangling gate between qubits stored in radially
+    separated trapping regions is demonstrated. Moreover, we demonstrate control over
+    radio-frequency signals to adjust the radial separation, and thus the coupling
+    rate, between strings. We further present constructions for the implementation of
+    parallelized, transversal gate operations, and map the QSA architecture to code
+    primitives for fault-tolerant quantum error correction, providing a step towards a
+    quantum processor architecture that is optimized for large-scale operation.
+
+- type: article
+  title: Experimental fault-tolerant code switching
+  authors: I. Pogorelov, F. Butt, L. Postler, C. D. Marciniak, P. Schindler, M. Müller, T. Monz
+  journal: Nat. Phys.
+  volume: 21
+  pages: 298–303
+  year: 2025
+  doi: 10.1038/s41567-024-02727-2
+  arxiv: "2403.13732"
+  in_short: >-
+    We show for the first time in an experiment how to switch encoded information
+    between two different error-correcting codes without losing it, on a trapped-ion
+    quantum computer. Together, the two codes provide all the operations needed for
+    universal quantum computing.
+  abstract: >-
+    Quantum error correction is a crucial tool for mitigating hardware errors in
+    quantum computers by encoding logical information into multiple physical qubits.
+    However, no single error-correcting code allows for an intrinsically
+    fault-tolerant implementation of all the gates needed for universal quantum
+    computing. One way to tackle this problem is to switch between two suitable
+    error-correcting codes, while preserving the encoded logical information, which
+    in combination give access to a fault-tolerant universal gate set. In this work,
+    we present the first experimental implementation of fault-tolerant code switching
+    between two codes. One is the seven-qubit color code, which features
+    fault-tolerant CNOT and H quantum gates, while the other one, the 10-qubit code,
+    allows for a fault-tolerant T-gate implementation. Together they form a
+    complementary universal gate set. Building on essential code switching building
+    blocks, we construct logical circuits and prepare 12 different logical states
+    which are not accessible natively in a fault-tolerant way within a single code.
+    Finally, we use code switching to entangle two logical qubits employing the full
+    universal gate set in a single logical quantum circuit. Our results
+    experimentally open up a new route towards deterministic control over logical
+    qubits with low auxiliary qubit overhead, not relying on the probabilistic
+    preparation of resource states.
+
+- type: article
+  title: Demonstration of fault-tolerant Steane quantum error correction
+  authors: L. Postler, F. Butt, I. Pogorelov, C. D. Marciniak, S. Heußen, R. Blatt, P. Schindler, M. Rispler, M. Müller, T. Monz
+  journal: PRX Quantum
+  volume: 5
+  pages: "030326"
+  year: 2024
+  doi: 10.1103/PRXQuantum.5.030326
+  arxiv: "2312.09745"
+  in_short: >-
+    We run several rounds of Steane-type error correction, which uses a whole
+    encoded helper qubit to check for errors, on a trapped-ion quantum computer. It
+    protects the information better than an earlier method based on flag qubits.
+  abstract: >-
+    Encoding information redundantly using quantum error-correcting (QEC) codes
+    allows one to overcome the inherent sensitivity to noise in quantum computers to
+    ultimately achieve large-scale quantum computation. The Steane QEC method involves
+    preparing an auxiliary logical qubit of the same QEC code used for the data
+    register. The data and auxiliary registers are then coupled with a logical CNOT
+    gate, enabling a measurement of the auxiliary register to reveal the error
+    syndrome. This study presents the implementation of multiple rounds of
+    fault-tolerant Steane QEC on a trapped-ion quantum computer. Various QEC codes are
+    employed, and the results are compared to a previous experimental approach
+    utilizing flag qubits. Our experimental findings show improved logical fidelities
+    for Steane QEC. This establishes experimental Steane QEC as a competitive paradigm
+    for fault-tolerant quantum computing.
+
+- type: article
+  title: Fault-tolerant code-switching protocols for near-term quantum processors
+  authors: F. Butt, S. Heußen, M. Rispler, M. Müller
+  journal: PRX Quantum
+  volume: 5
+  pages: "020345"
+  year: 2024
+  doi: 10.1103/PRXQuantum.5.020345
+  arxiv: "2306.17686"
+  in_short: >-
+    We design resource-efficient protocols for switching between 2D and 3D color
+    codes. Simulations based on today's trapped-ion hardware show that this is a
+    practical route to a complete set of error-protected operations.
+  abstract: >-
+    Topological color codes are widely acknowledged as promising candidates for
+    fault-tolerant quantum computing. Neither a two-dimensional nor a
+    three-dimensional topology, however, can provide a universal gate set
+    {H, T, CNOT}, with the T-gate missing in the two-dimensional and the H-gate in
+    the three-dimensional case. These complementary shortcomings of the isolated
+    topologies may be overcome in a combined approach, by switching between a two-
+    and a three-dimensional code while maintaining the logical state. In this work,
+    we construct resource-optimized deterministic and non-deterministic code
+    switching protocols for two- and three-dimensional distance-three color codes
+    using fault-tolerant quantum circuits based on flag-qubits. Deterministic
+    protocols allow for the fault-tolerant implementation of logical gates on an
+    encoded quantum state, while non-deterministic protocols may be used for the
+    fault-tolerant preparation of magic states. Taking the error rates of
+    state-of-the-art trapped-ion quantum processors as a reference, we find a logical
+    failure probability of 3% for deterministic logical gates, which cannot be
+    realized transversally in the respective code. By replacing the
+    three-dimensional distance-three color code in the protocol for magic state
+    preparation with the morphed code introduced in earlier work, we reduce the
+    logical failure rates by two orders of magnitude, thus rendering it a viable
+    method for magic state preparation on near-term quantum processors. Our results
+    demonstrate that code switching enables the fault-tolerant and deterministic
+    implementation of a universal gate set under realistic conditions, and thereby
+    provide a practical avenue to advance universal, fault-tolerant quantum computing
+    and enable quantum algorithms on first, error-corrected logical qubits.
+
+- type: article
+  title: Flopping-mode electron dipole spin resonance in the strong-driving regime
+  authors: J. D. Teske, F. Butt, P. Cerfontaine, G. Burkard, H. Bluhm
+  journal: Phys. Rev. B
+  volume: 107
+  pages: "035302"
+  year: 2023
+  doi: 10.1103/PhysRevB.107.035302
+  arxiv: "2208.10548"
+  in_short: >-
+    For spin qubits in silicon, we propose a way of driving the qubit that needs much
+    weaker magnetic field gradients. In simulations, this makes the qubit more than
+    100 times less sensitive to charge noise, but we also identify a property of
+    silicon (its valley states) that can limit the approach.
+  abstract: >-
+    Achieving high fidelity control of spin qubits with conventional electron dipole
+    spin resonance (EDSR) requires large magnetic field gradients of about 1 mT/nm,
+    which also couple the qubit to charge noise, and large drive amplitudes of order
+    1 mV. The flopping-mode is an alternative method to drive EDSR of an electron in
+    a double quantum dot, where the large displacement between both dots increases
+    the driving efficiency. We propose to operate the flopping-mode in the
+    strong-driving regime to use the full magnetic field difference between the two
+    dots. In simulations, the reduced required magnetic field gradients suppress the
+    infidelity contribution of charge noise by more than two orders of magnitude,
+    while providing Rabi frequencies of up to 60 MHz. However, the near degeneracy of
+    the conduction band in silicon introduces a valley degree of freedom that can
+    degrade the performance of the strong-driving mode. This necessitates a
+    valley-dependent pulse optimization and makes operation to the strong-driving
+    regime questionable.
+
+# ---------------- Doctoral thesis ----------------
+
+- type: thesis
+  title: New pathways to universal quantum logic in the early era of fault tolerance
+  authors: F. Butt
+  journal: Dissertation, RWTH Aachen University
+  year: 2026
+  doi: 10.18154/RWTH-2026-07433
+

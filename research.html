@@ -1,0 +1,18 @@
+---
+title: Research
+layout: default
+---
+
+<h2>Topics</h2>
+<div class="card-container">
+{% for t in site.data.topics %}
+  {% include card.html item=t %}
+{% endfor %}
+</div>
+
+<h2>Methods</h2>
+<div class="card-container">
+{% for m in site.data.methods %}
+  {% include card.html item=m %}
+{% endfor %}
+</div>

@@ -1,0 +1,95 @@
+# Research methods, shown as cards on the Research page.
+# The fields are the same as in topics.yml.
+
+- title: Fault-tolerant circuit design
+  id: circuit-design
+  summary: >-
+    Designing quantum circuits so that a local fault does not turn into an
+    error the code cannot correct.
+  figure: /figures/circuit-design.svg
+  alt: >-
+    A real error-correction circuit: seven data qubit lines and three helper qubit lines, connected by many CNOT gates in red, green and blue, one colour per check of the color code. At the end, each helper qubit is measured.
+  text: |
+    Every error-correction cycle and every logical operation is itself built from
+    imperfect quantum gates. A circuit is *fault-tolerant* if any single faulty
+    component leads, at most, to an error that the code can still correct.
+
+  related:
+    - title: Fault-tolerant code-switching protocols for near-term quantum processors (PRX Quantum, 2024)
+      url: https://doi.org/10.1103/PRXQuantum.5.020345
+    - title: Demonstration of fault-tolerant Steane quantum error correction (PRX Quantum, 2024)
+      url: https://doi.org/10.1103/PRXQuantum.5.030326
+    - title: Measurement-free, scalable, and fault-tolerant universal quantum computing (Science Advances, 2025)
+      url: https://doi.org/10.1126/sciadv.adv2590
+
+- title: Simulations of noisy quantum circuits
+  id: simulations
+  summary: Testing protocols on a classical computer before they run on real hardware.
+  figure: /figures/simulations.svg
+  alt: >-
+    Sketch of the logical error rate against the physical error rate. Lines for larger codes are steeper and all cross at one point, the threshold. Below it, shaded green, error correction leads to error suppression.
+  text: |
+    Before a protocol is tried in the lab, we need to estimate how well it will perform by
+    simulating it on a classical computer. In each simulation run, random errors
+    are inserted into the circuit according to a noise model that reflects real
+    hardware, for example trapped-ion or neutral-atom quantum processors. Repeating
+    this many times gives the *logical error rate*: how often the protected
+    information is lost.
+
+    These simulations show under which conditions a protocol does better than an
+    unprotected qubit (the *break-even point*), and which design performs best on
+    a given device.
+  related:
+    - title: Fault-tolerant code-switching protocols for near-term quantum processors (PRX Quantum, 2024)
+      url: https://doi.org/10.1103/PRXQuantum.5.020345
+    - title: Demonstration of fault-tolerant Steane quantum error correction (PRX Quantum, 2024)
+      url: https://doi.org/10.1103/PRXQuantum.5.030326
+    - title: Measurement-free quantum error correction optimized for biased noise (PRX Quantum, 2025)
+      url: https://doi.org/10.1103/wsnf-prwl
+
+- title: Collaboration with experiments
+  id: experiments
+  summary: Turning theoretical proposals into experiments on real quantum processors.
+  figure: /figures/ion-trap.svg
+  alt: >-
+    Sketch of an ion trap in perspective: a string of glowing ions held in the middle of the four metal rods of a Paul trap, with a single laser beam pointing at one ion.
+  text: |
+    I tailor protocols to the strengths and limitations of a specific device, such
+    as its available gates, which qubits can interact, and its typical error rates.
+    Experiments show which theoretical ideas are practical, and theory points to new approaches to be tested.
+  related:
+    - title: Demonstration of fault-tolerant Steane quantum error correction (PRX Quantum, 2024)
+      url: https://doi.org/10.1103/PRXQuantum.5.030326
+    - title: Experimental fault-tolerant code switching (Nature Physics, 2025)
+      url: https://doi.org/10.1038/s41567-024-02727-2
+    - title: Demonstration of two-dimensional connectivity for a scalable error-corrected ion-trap quantum processor architecture (Physical Review X, 2025)
+      url: https://doi.org/10.1103/b9s1-6r44
+    - title: Demonstration of measurement-free universal logical quantum computation (Nature Communications, 2026)
+      url: https://doi.org/10.1038/s41467-026-68533-x
+    - title: Demonstration of high-fidelity entangled logical qubits using transmons (Nature Communications, 2026)
+      url: https://doi.org/10.1038/s41467-026-70011-3
+    - title: Modular fault-tolerant quantum computing on a non-CSS code (preprint, 2026)
+      url: https://arxiv.org/abs/2609.22572
+
+
+- title: Decoding
+  id: decoding
+  summary: Classical algorithms that work out which errors occurred from the results of the error checks.
+  figure: /figures/decoding.svg
+  alt: >-
+    Left: a larger tetrahedral 3D color code, with its surface divided into many coloured cells. Right: the matching graph used by the decoder, with one node inside each cell and extra nodes outside for the boundaries, all connected by lines.
+  text: |
+    Error correction produces a pattern of check results, the *syndrome*, but not
+    the errors themselves. A *decoder* is an algorithm that infers the most likely
+    errors from this pattern. It has to be both accurate and fast.
+
+    Three-dimensional color codes are attractive because they make certain magic
+    gates easy, but decoding them efficiently has been a challenge. We extended a decoder from two to three dimensions, taking the
+    boundaries of the code into account. It tolerates almost twice as much noise as previously
+    reported for these codes. To make such decoders easier to develop and to
+    understand, we also wrote qCodePlot3D, a Python package for visualizing color
+    codes, errors and decoding paths.
+  related:
+    - title: Decoding three-dimensional color codes with boundaries (Physical Review A, 2026)
+      url: https://doi.org/10.1103/7cdb-px1d
+

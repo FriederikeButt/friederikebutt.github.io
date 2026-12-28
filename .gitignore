@@ -1,0 +1,12 @@
+_site/
+.jekyll-cache/
+.sass-cache/
+.bundle/
+vendor/
+Gemfile.lock
+.DS_Store
+
+# Originals that are only kept locally (not used by the website)
+figures/profile.png
+figures/*.pdf
+figures/Decoding.png

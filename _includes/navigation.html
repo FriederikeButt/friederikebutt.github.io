@@ -1,0 +1,12 @@
+<header class="site-nav">
+  <div class="nav-inner">
+    <a class="nav-name" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    <nav aria-label="Main">
+      <ul class="nav-links">
+        {% for item in site.data.navigation %}
+        <li><a href="{{ item.link | relative_url }}"{% if page.url == item.link %} aria-current="page"{% endif %}>{{ item.name }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+  </div>
+</header>

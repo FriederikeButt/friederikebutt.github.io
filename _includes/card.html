@@ -1,0 +1,18 @@
+{% assign item = include.item %}
+<article class="card" id="{{ item.id }}">
+  <h3>{{ item.title }}</h3>
+  {% include figure.html src=item.figure alt=item.alt idea=item.figure_idea %}
+  <p class="card-summary">{{ item.summary }}</p>
+  <details>
+    <summary>Read more<span class="visually-hidden"> about {{ item.title }}</span></summary>
+    {{ item.text | markdownify }}
+    {% if item.related %}
+    <p><strong>Related publications:</strong></p>
+    <ul>
+      {% for r in item.related %}
+      <li><a href="{{ r.url }}">{{ r.title }}</a></li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </details>
+</article>

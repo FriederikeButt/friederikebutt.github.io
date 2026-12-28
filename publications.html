@@ -1,0 +1,23 @@
+---
+title: Publications
+description: Journal articles, preprints and my doctoral thesis
+layout: default
+---
+
+<h2>Preprints</h2>
+{% assign list = site.data.publications | where: "type", "preprint" %}
+{% for p in list %}
+  {% include publication.html item=p %}
+{% endfor %}
+
+<h2>Journal articles</h2>
+{% assign list = site.data.publications | where: "type", "article" %}
+{% for p in list %}
+  {% include publication.html item=p %}
+{% endfor %}
+
+<h2>Doctoral thesis</h2>
+{% assign list = site.data.publications | where: "type", "thesis" %}
+{% for p in list %}
+  {% include publication.html item=p %}
+{% endfor %}

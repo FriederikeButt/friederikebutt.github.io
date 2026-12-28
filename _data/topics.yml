@@ -1,0 +1,117 @@
+# Research topics, shown as cards on the Research page.
+#   summary      one plain-language sentence, always visible
+#   figure       path to the image, e.g. /figures/qec.png (empty = placeholder box)
+#   alt          description of the image for people who cannot see it
+#   text         longer explanation, opened with "Read more" (Markdown allowed)
+#   related      links to the matching publications
+
+- title: Quantum error correction
+  id: qec
+  summary: How to protect fragile quantum information by spreading it across many qubits.
+  figure: /figures/qec.svg
+  alt: >-
+    A single physical qubit hit by an error, shown as a lightning bolt. Next to it, a logical qubit made of many physical qubits: one of them is hit by an error too, but a green check mark shows that the logical qubit is still fine.
+  text: |
+    Qubits, the building blocks of quantum computers, are easily disturbed by their
+    environment and by imperfect control. *Quantum error correction* protects the
+    information by storing one logical qubit redundantly in several
+    physical qubits. Repeated checks then reveal where an error has occurred,
+    without reading out the stored information itself, so that the error can be
+    corrected.
+
+    However, storing information safely is not enough: a quantum computer also has
+    to compute with the protected qubits. Every operation in turn must be designed so that a
+    local fault cannot spread into an error the code can no longer correct. This
+    property is called *fault tolerance*. In my research, I develop fault-tolerant
+    protocols that are practical on today's quantum processors, and I work with
+    experimental groups to demonstrate them on real hardware.
+  related:
+    - title: Demonstration of fault-tolerant Steane quantum error correction (PRX Quantum, 2024)
+      url: https://doi.org/10.1103/PRXQuantum.5.030326
+    - title: Demonstration of high-fidelity entangled logical qubits using transmons (Nature Communications, 2026)
+      url: https://doi.org/10.1038/s41467-026-70011-3
+    - title: Modular fault-tolerant quantum computing on a non-CSS code (preprint, 2026)
+      url: https://arxiv.org/abs/2609.22572
+
+- title: Efficient logic in high-rate qLDPC codes
+  id: high-rate-codes
+  summary: >-
+    Making the most hardware-efficient error-correcting codes useful for complete
+    quantum computations.
+  figure: /figures/high-rate-codes.svg
+  alt: >-
+    Two small codes, each touched by a magic wand that stands for a magic state, are moved by horizontal arrows into a large grid of qubits that stands for one big code block.
+  text: |
+    So-called *high-rate quantum low-density parity-check (qLDPC) codes* can store
+    many logical qubits within a single block of physical qubits. This could greatly
+    reduce the hardware requirements needed for a fault-tolerant quantum computer. However, it is
+    challenging to perform reliable logical operations on selected logical qubits inside
+    such a block, in particular the so-called *magic* (non-Clifford) gates that are
+    needed for universal quantum computing.
+
+    In my current research, I develop a framework in which small codes
+    are first prepared in a magic state and then embedded into the larger code
+    block. Compared to state-of-the-art protocols, this approach reduces the space
+    and time needed for these gates substantially.
+  related:
+    - title: Parallel embedding for efficient magic in high-rate qLDPC codes (preprint, 2026)
+      url: https://arxiv.org/abs/2612.17243
+
+- title: Code switching
+  id: code-switching
+  summary: >-
+    Combining two error-correcting codes with complementary gates, so that
+    together they offer every fault-tolerant operation a quantum computer needs.
+  figure: /figures/code-switching.svg
+  alt: >-
+    A flat triangular 2D color code and a tetrahedral 3D color code, labelled 2D and 3D. Between them, a box with a switch icon and arrows in both directions shows switching between the two codes. Below, the 2D code has a check mark for the H gate and a cross for the T gate; the 3D code has the opposite.
+  text: |
+    Every quantum algorithm can be built from a small set of basic operations,
+    called a *universal gate set*. Ideally, each of these operations would be
+    *transversal*: applied qubit by qubit, so that errors cannot spread between the
+    qubits of a code. However, a fundamental theorem (the Eastin–Knill theorem)
+    shows that no single error-correcting code can do this for a complete universal
+    gate set.
+
+    Code switching is one way around this limitation. The encoded information is
+    transferred between two codes with complementary transversal logical operations.
+    In my research, I have designed resource-efficient code-switching protocols for near-term
+    quantum processors. Together with the trapped-ion group in Innsbruck, we
+    demonstrated fault-tolerant code switching in an experiment for the first time.
+  related:
+    - title: Fault-tolerant code-switching protocols for near-term quantum processors (PRX Quantum, 2024)
+      url: https://doi.org/10.1103/PRXQuantum.5.020345
+    - title: Experimental fault-tolerant code switching (Nature Physics, 2025)
+      url: https://doi.org/10.1038/s41567-024-02727-2
+    - title: Complementary 3D color codes for transversal quantum logic (preprint, 2026)
+      url: https://arxiv.org/abs/2607.05107
+
+- title: Measurement-free quantum computing
+  id: measurement-free
+  summary: >-
+    Correcting errors without intermediate measurements, using only quantum operations
+    and fresh helper qubits.
+  figure: /figures/measurement-free.svg
+  alt: >-
+    A flat 2D color code sits on a bundle of blue lines that enters a box labelled U, together with fresh helper qubits. Afterwards, the code is a tetrahedral 3D color code on a bundle of orange lines, and the helper qubits are thrown into a bin instead of being measured.
+  text: |
+    Most error-correction schemes repeatedly measure helper qubits in the middle of
+    a computation, process the outcomes on a classical computer, and then apply a
+    correction. On many quantum platforms, however, such *mid-circuit measurements*
+    are challenging to control, often slow, and relatively error-prone. In
+    *measurement-free* schemes, the correction is instead applied directly by
+    quantum gates that are controlled by the helper qubits, which are then reset
+    and reused.
+
+    In my research, I have developed a complete toolbox for measurement-free,
+    fault-tolerant universal quantum computing. Together with experimental
+    colleagues, we used it to run Grover's quantum search algorithm on three
+    logical qubits on a trapped-ion quantum processor, without a single
+    measurement during the algorithm.
+  related:
+    - title: Measurement-free, scalable, and fault-tolerant universal quantum computing (Science Advances, 2025)
+      url: https://doi.org/10.1126/sciadv.adv2590
+    - title: Measurement-free quantum error correction optimized for biased noise (PRX Quantum, 2025)
+      url: https://doi.org/10.1103/wsnf-prwl
+    - title: Demonstration of measurement-free universal logical quantum computation (Nature Communications, 2026)
+      url: https://doi.org/10.1038/s41467-026-68533-x

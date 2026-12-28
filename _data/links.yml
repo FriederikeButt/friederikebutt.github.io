@@ -1,0 +1,19 @@
+# Links shown as buttons on the home page and in the footer.
+# icon: scholar | github | mail | cv | linkedin | web
+# Each entry starts with "- " at the very beginning of the line (no space before it).
+- name: Google Scholar
+  url: https://scholar.google.com/citations?user=QybuzQMAAAAJ
+  icon: scholar
+- name: GitHub
+  url: https://github.com/FriederikeButt
+  icon: github
+- name: Email
+  url: mailto:friederike_butt@fas.harvard.edu
+  icon: mail
+- name: LinkedIn
+  url: https://www.linkedin.com/in/friederike-butt-50b3b420b/
+  icon: linkedin
+# Remove the "#" in front of the lines below to show a CV button:
+# - name: CV
+#   url: /assets/cv.pdf
+#   icon: cv

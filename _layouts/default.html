@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: "en" }}">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+{% seo %}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+    <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+    <meta name="theme-color" content="#155799">
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to the content</a>
+
+    {% include navigation.html %}
+
+    <main id="content">
+      {% if page.hero %}
+        {% include hero.html %}
+      {% else %}
+        <div class="page-title">
+          <div class="page-title-inner">
+            <h1>{{ page.title }}</h1>
+            {% if page.description %}<p>{{ page.description }}</p>{% endif %}
+          </div>
+        </div>
+      {% endif %}
+
+      <div class="container">
+        {{ content }}
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        {{ site.title }}{% if site.affiliation %} &middot; {{ site.affiliation }}{% endif %}
+        {% for l in site.data.links %} &middot; <a href="{{ l.url }}">{{ l.name }}</a>{% endfor %}
+      </p>
+    </footer>
+  </body>
+</html>

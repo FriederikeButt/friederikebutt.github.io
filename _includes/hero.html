@@ -1,0 +1,17 @@
+<section class="hero">
+  <div class="hero-inner">
+    {% if page.photo %}
+    <img src="{{ page.photo | relative_url }}" alt="{{ page.photo_alt }}" class="hero-photo" style="object-position: {{ page.photo_position | default: 'center' }};">
+    {% endif %}
+    <div class="hero-text">
+      <h1>{{ page.title }}</h1>
+      {% if page.subtitle %}<p class="title-line">{{ page.subtitle }}</p>{% endif %}
+      <div class="bio">{{ page.bio | markdownify }}</div>
+      <ul class="hero-links">
+        {% for l in site.data.links %}
+        <li><a href="{{ l.url }}">{% include icon.html name=l.icon %}{{ l.name }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>

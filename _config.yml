@@ -1,0 +1,17 @@
+title: Friederike Butt
+description: Quantum Error Correction &amp; Fault-Tolerant Quantum Computing
+affiliation: Harvard University   # shown in the footer
+lang: en
+plugins:
+  - jekyll-seo-tag
+exclude:
+  - README.md
+  - figures/profile.png   # 19 MB original photo; the site uses figures/portrait.jpg
+  - figures/*.pdf         # original paper figures, used only as inspiration
+  - figures/Decoding.png
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .bundle
+  - .jekyll-cache
+  - .sass-cache

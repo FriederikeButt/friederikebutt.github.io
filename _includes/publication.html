@@ -1,0 +1,17 @@
+{% assign p = include.item %}
+<article class="publication">
+  <h3>{{ p.title }}</h3>
+  <p class="pub-authors">{{ p.authors | replace: "F. Butt", "<strong>F. Butt</strong>" }}</p>
+  <p>
+    {% if p.doi %}<a href="https://doi.org/{{ p.doi }}">{% endif %}{% if p.journal %}<i>{{ p.journal }}</i>{% if p.volume %} <b>{{ p.volume }}</b>{% endif %}{% if p.pages %}, {{ p.pages }}{% endif %}{% else %}Preprint{% endif %}{% if p.doi %}</a>{% endif %} ({{ p.year }}){% if p.arxiv %} · <a href="https://arxiv.org/abs/{{ p.arxiv }}">arXiv:{{ p.arxiv }}</a>{% endif %}
+  </p>
+  {% if p.in_short %}
+  <p><strong>In short:</strong> {{ p.in_short }}</p>
+  {% endif %}
+  {% if p.abstract %}
+  <details>
+    <summary>Abstract<span class="visually-hidden"> of “{{ p.title }}”</span></summary>
+    {{ p.abstract | markdownify }}
+  </details>
+  {% endif %}
+</article>
